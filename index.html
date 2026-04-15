@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cake Order</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background-color: #ffe6e6;
+        text-align: center;
+        padding: 50px;
+    }
+
+    .box {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        width: 300px;
+        margin: auto;
+        box-shadow: 0 0 10px gray;
+    }
+
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px;
+    }
+
+    button {
+        padding: 10px 20px;
+        background-color: green;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: darkgreen;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🎂 Order Cake</h2>
+
+    <input type="text" id="name" placeholder="Enter your name"><br>
+    <input type="tel" id="phone" placeholder="Enter your phone number"><br>
+    <input type="number" id="kg" placeholder="Cake quantity (kg)"><br>
+
+    <button onclick="sendToWhatsApp()">Order on WhatsApp</button>
+</div>
+
+<script>
+function sendToWhatsApp() {
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let kg = document.getElementById("kg").value;
+
+    let message = "Hello, I want to order a cake:%0A"
+        + "Name: " + name + "%0A"
+        + "Phone: " + phone + "%0A"
+        + "Quantity: " + kg + " kg";
+
+    // 👉 Replace with your WhatsApp number (with country code)
+    let whatsappNumber = "916301190997";
+
+    let url = "https://wa.me/" + whatsappNumber + "?text=" + message;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
